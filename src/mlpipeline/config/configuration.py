@@ -1,5 +1,5 @@
 from pathlib import Path
-from mlpipeline.constants import CONFIG_FILE_PATH
+from mlpipeline.constants import CONFIG_FILE_PATH, AUTOML_CONFIG_FILE_PATH
 from mlpipeline.utils.common import read_yaml, create_directories
 from mlpipeline.entity.config_entity import (
     DataIngestionConfig,
@@ -66,6 +66,7 @@ class ConfigurationManager:
 
     def get_model_trainer_config(self) -> ModelTrainerConfig:
         config = self.config.model_trainer
+        automl_config = read_yaml(Path(AUTOML_CONFIG_FILE_PATH))
         create_directories([config.root_dir])
         
         return ModelTrainerConfig(
@@ -74,10 +75,12 @@ class ConfigurationManager:
             test_data_path=Path(config.test_data_path),
             model_path=Path(config.model_path),
             target_column=config.target_column,
+            automl_library=automl_config.automl_library,
         )
 
     def get_model_evaluation_config(self) -> ModelEvaluationConfig:
         config = self.config.model_evaluation
+        automl_config = read_yaml(Path(AUTOML_CONFIG_FILE_PATH))
         create_directories([config.root_dir])
         
         return ModelEvaluationConfig(
@@ -86,6 +89,7 @@ class ConfigurationManager:
             test_data_path=Path(config.test_data_path),
             metrics_file=Path(config.metrics_file),
             target_column=config.target_column,
+            automl_library=automl_config.automl_library,
         )
 
     def get_model_pusher_config(self) -> ModelPusherConfig:

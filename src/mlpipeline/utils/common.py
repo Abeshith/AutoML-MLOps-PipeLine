@@ -76,6 +76,19 @@ def load_model(path: Path) -> Any:
     return model
 
 
+def save_object(path: Path, obj):
+    with open(path, "wb") as f:
+        pickle.dump(obj, f)
+    logger.info(f"Object saved: {path}")
+
+
+def load_object(path: Path):
+    with open(path, "rb") as f:
+        obj = pickle.load(f)
+    logger.info(f"Object loaded: {path}")
+    return obj
+
+
 @ensure_annotations
 def get_size(path: Path) -> str:
     size_in_kb = round(os.path.getsize(path) / 1024)

@@ -47,7 +47,7 @@ class AutoGluonTrainer:
             raise ValueError("Model not trained. Call train() first.")
         return self.predictor.predict(data)
     
-    def load(self, model_path: Path):
+    def load_model(self, model_path: Path):
         logger.info(f"Loading AutoGluon model from {model_path}")
         self.predictor = TabularPredictor.load(str(model_path))
         return self

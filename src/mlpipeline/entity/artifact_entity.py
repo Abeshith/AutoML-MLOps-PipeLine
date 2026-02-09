@@ -46,3 +46,10 @@ class ModelEvaluationArtifact:
     is_model_accepted: bool
     evaluation_metrics: Dict[str, float]
     message: str
+
+
+@dataclass
+class ModelPusherArtifact:
+    pushed_model_path: str
+    is_pushed: bool
+    message: str

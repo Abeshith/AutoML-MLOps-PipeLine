@@ -44,6 +44,7 @@ class ModelTrainerConfig:
     test_data_path: Path
     model_path: Path
     target_column: str
+    automl_library: str
 
 
 @dataclass(frozen=True)
@@ -53,6 +54,7 @@ class ModelEvaluationConfig:
     test_data_path: Path
     metrics_file: Path
     target_column: str
+    automl_library: str
 
 
 @dataclass(frozen=True)

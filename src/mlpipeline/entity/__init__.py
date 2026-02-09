@@ -15,4 +15,5 @@ from mlpipeline.entity.artifact_entity import (
     FeatureEngineeringArtifact,
     ModelTrainerArtifact,
     ModelEvaluationArtifact,
+    ModelPusherArtifact,
 )

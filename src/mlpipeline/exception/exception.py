@@ -35,11 +35,19 @@ class DataTransformationException(MLPipelineException):
     pass
 
 
+class FeatureEngineeringException(MLPipelineException):
+    pass
+
+
 class ModelTrainingException(MLPipelineException):
     pass
 
 
 class ModelEvaluationException(MLPipelineException):
+    pass
+
+
+class ModelPusherException(MLPipelineException):
     pass
 
 

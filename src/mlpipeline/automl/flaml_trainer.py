@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import Dict, Any, Optional
 import pandas as pd
 import numpy as np
-from flaml import AutoML
+from flaml.automl.automl import AutoML
 from sklearn.metrics import accuracy_score, r2_score
 
 from mlpipeline.logging.logger import get_logger

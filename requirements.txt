@@ -28,3 +28,4 @@ python-json-logger
 
 httpx
 requests
+kaggle

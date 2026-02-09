@@ -3,7 +3,9 @@ from mlpipeline.exception.exception import (
     DataIngestionException,
     DataValidationException,
     DataTransformationException,
+    FeatureEngineeringException,
     ModelTrainingException,
     ModelEvaluationException,
+    ModelPusherException,
     ConfigurationException,
 )
