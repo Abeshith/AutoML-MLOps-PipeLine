@@ -1,7 +1,9 @@
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from app.routers import health, predict, train
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from app.routers import health, predict, train, ui
 from mlpipeline.exception import MLPipelineException
 import uvicorn
 
@@ -10,6 +12,9 @@ app = FastAPI(
     description="AutoML pipeline API for heart disease prediction",
     version="1.0.0"
 )
+
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
+templates = Jinja2Templates(directory="app/templates")
 
 app.add_middleware(
     CORSMiddleware,
@@ -22,6 +27,7 @@ app.add_middleware(
 app.include_router(health.router)
 app.include_router(predict.router)
 app.include_router(train.router)
+app.include_router(ui.router)
 
 
 @app.exception_handler(MLPipelineException)
@@ -33,16 +39,8 @@ async def mlpipeline_exception_handler(request: Request, exc: MLPipelineExceptio
 
 
 @app.get("/")
-async def root():
-    return {
-        "message": "AutoML MLOps API",
-        "version": "1.0.0",
-        "endpoints": {
-            "health": "/health",
-            "predict": "/predict",
-            "train": "/train"
-        }
-    }
+async def root(request: Request):
+    return templates.TemplateResponse("index.html", {"request": request})
 
 
 if __name__ == "__main__":
