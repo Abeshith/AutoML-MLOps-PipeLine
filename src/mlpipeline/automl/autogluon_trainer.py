@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, Tuple
 import pandas as pd
 from autogluon.tabular import TabularPredictor
 
@@ -34,13 +34,24 @@ class AutoGluonTrainer:
         leaderboard = self.predictor.leaderboard(silent=True)
         best_model = leaderboard.iloc[0]
         
+        # Get feature importance if available
+        try:
+            feature_importance = self.predictor.feature_importance(data=train_data)
+        except:
+            feature_importance = None
+        
         metrics = {
-            'score': float(best_model['score_val']),
+            'validation_accuracy': float(best_model['score_val']),
+            'score': float(best_model['score_val']),  # Keep for backward compatibility
             'score_test': float(best_model.get('score_test', 0.0)),
+            'fit_time': float(best_model.get('fit_time', 0.0)),
+            'pred_time_val': float(best_model.get('pred_time_val', 0.0)),
+            'num_models_trained': len(leaderboard),
+            'best_model_name': str(best_model['model']),
         }
         
         logger.info(f"AutoGluon training completed. Best score: {metrics['score']}")
-        return metrics
+        return metrics, feature_importance
     
     def predict(self, data: pd.DataFrame) -> pd.Series:
         if self.predictor is None:

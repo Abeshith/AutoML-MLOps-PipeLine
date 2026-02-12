@@ -11,5 +11,5 @@ MODELS_DIR = Path("artifacts/models")
 DATA_DIR = Path("artifacts/data")
 REPORTS_DIR = Path("artifacts/reports")
 
-MLFLOW_TRACKING_URI = "http://localhost:5000"
+MLFLOW_TRACKING_URI = "https://dagshub.com/abheshith7/AutoML-MLOps-PipeLine.mlflow/"
 MLFLOW_REGISTRY_URI = None
