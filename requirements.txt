@@ -15,6 +15,7 @@ pycaret
 
 mlflow
 dvc
+apache-airflow
 
 evidently
 
