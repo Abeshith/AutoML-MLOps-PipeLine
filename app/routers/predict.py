@@ -2,9 +2,16 @@ from fastapi import APIRouter, HTTPException
 from app.schemas.request import PredictionRequest, BatchPredictionRequest
 from app.schemas.response import PredictionResponse, BatchPredictionResponse
 from app.utils.model_loader import model_loader
+from app.utils.metrics import prediction_counter, prediction_duration
+from monitoring.model_monitoring.prediction_logger import PredictionLogger
+from pathlib import Path
 import pandas as pd
+import time
 
 router = APIRouter(prefix="/predict", tags=["prediction"])
+
+# Initialize prediction logger
+prediction_logger = PredictionLogger(Path("monitoring/predictions"))
 
 
 def convert_to_original_columns(data_dict):
@@ -28,6 +35,7 @@ def add_interaction_features(df):
 
 @router.post("/", response_model=PredictionResponse)
 async def predict_single(request: PredictionRequest):
+    start_time = time.time()
     try:
         pipeline = model_loader.get_pipeline()
         input_dict = convert_to_original_columns(request.model_dump())
@@ -35,16 +43,33 @@ async def predict_single(request: PredictionRequest):
         df = add_interaction_features(df)
         result = pipeline.predict(df)
         
+        prediction = result["predictions"][0]
+        probability = result.get("probabilities")[0] if result.get("probabilities") else None
+        
+        # Log prediction
+        prediction_logger.log_prediction(
+            input_data=input_dict,
+            prediction=int(prediction),
+            model_version="v1",
+            metadata={"probability": float(probability) if probability else None}
+        )
+        
+        # Update metrics
+        prediction_counter.labels(model_version="v1", status="success").inc()
+        prediction_duration.observe(time.time() - start_time)
+        
         return PredictionResponse(
-            prediction=result["predictions"][0],
-            probability=result.get("probabilities")[0] if result.get("probabilities") else None
+            prediction=prediction,
+            probability=probability
         )
     except Exception as e:
+        prediction_counter.labels(model_version="v1", status="error").inc()
         raise HTTPException(status_code=500, detail=str(e))
 
 
 @router.post("/batch", response_model=BatchPredictionResponse)
 async def predict_batch(request: BatchPredictionRequest):
+    start_time = time.time()
     try:
         pipeline = model_loader.get_pipeline()
         data_list = [convert_to_original_columns(item.model_dump()) for item in request.data]
@@ -52,10 +77,23 @@ async def predict_batch(request: BatchPredictionRequest):
         df = add_interaction_features(df)
         result = pipeline.predict(df)
         
+        # Log batch predictions
+        for input_data, prediction in zip(data_list, result["predictions"]):
+            prediction_logger.log_prediction(
+                input_data=input_data,
+                prediction=int(prediction),
+                model_version="v1"
+            )
+        
+        # Update metrics
+        prediction_counter.labels(model_version="v1", status="success").inc(len(result["predictions"]))
+        prediction_duration.observe(time.time() - start_time)
+        
         return BatchPredictionResponse(
             predictions=result["predictions"],
             probabilities=result.get("probabilities"),
             num_samples=result["num_samples"]
         )
     except Exception as e:
+        prediction_counter.labels(model_version="v1", status="error").inc()
         raise HTTPException(status_code=500, detail=str(e))

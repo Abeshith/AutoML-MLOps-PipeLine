@@ -3,8 +3,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from app.routers import health, predict, train, ui
+from app.routers import health, predict, train, ui, monitoring
 from mlpipeline.exception import MLPipelineException
+from app.utils.metrics import MetricsMiddleware
 import uvicorn
 
 app = FastAPI(
@@ -24,10 +25,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Add metrics middleware
+app.middleware("http")(MetricsMiddleware())
+
 app.include_router(health.router)
 app.include_router(predict.router)
 app.include_router(train.router)
 app.include_router(ui.router)
+app.include_router(monitoring.router)
 
 
 @app.exception_handler(MLPipelineException)

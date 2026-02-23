@@ -1,0 +1,14 @@
+{
+  "report_date": "2026-02-19",
+  "generated_at": "2026-02-19T11:57:46.237222",
+  "predictions": {
+    "total_predictions": 0,
+    "prediction_distribution": {}
+  },
+  "drift": {
+    "drift_detected": false,
+    "drifted_features": []
+  },
+  "performance": {},
+  "status": "healthy"
+}
