@@ -23,7 +23,7 @@ jobs:
         run: |
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git config --global user.name "github-actions[bot]"
-          git push https://user:$HF_TOKEN@huggingface.co/spaces/$HF_SPACE_NAME main:main
+          git push https://user:$HF_TOKEN@huggingface.co/spaces/$HF_SPACE_NAME main:main --force
 
       - name: Deployment Status
         run: |
