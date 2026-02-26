@@ -1,0 +1,33 @@
+name: Deploy to HuggingFace Space
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Push to HuggingFace Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          
+          # Add HuggingFace remote if not exists
+          git remote add hf https://huggingface.co/spaces/${{ secrets.HF_SPACE_NAME }} || true
+          
+          # Push to HuggingFace
+          git push https://user:$HF_TOKEN@huggingface.co/spaces/${{ secrets.HF_SPACE_NAME }} main:main
+
+      - name: Deployment Status
+        run: |
+          echo "✅ Deployed to: https://huggingface.co/spaces/${{ secrets.HF_SPACE_NAME }}"
