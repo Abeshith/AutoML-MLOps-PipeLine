@@ -8,6 +8,9 @@ pandas
 numpy
 scikit-learn
 scipy
+xgboost
+lightgbm
+catboost
 
 autogluon.tabular
 flaml
