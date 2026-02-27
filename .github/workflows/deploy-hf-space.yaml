@@ -33,7 +33,7 @@ jobs:
           from huggingface_hub import HfApi
 
           api = HfApi(token=os.environ["HF_TOKEN"])
-          space_name = os.environ["HF_SPACE_NAME"]
+          space_name = os.environ["HF_SPACE_NAME"].strip()
 
           # Ensure repo_id is in "owner/space-name" format
           if "/" not in space_name:
