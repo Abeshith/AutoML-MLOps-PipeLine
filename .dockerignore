@@ -23,7 +23,9 @@ ENV/
 
 # Data and artifacts (mounted as volumes)
 artifacts/
-monitoring/
+monitoring/predictions/
+monitoring/reports/
+monitoring/drift_reports/
 mlruns/
 data/
 

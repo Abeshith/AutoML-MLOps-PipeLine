@@ -29,6 +29,7 @@ COPY --from=builder /root/.local /root/.local
 COPY src/ ./src/
 COPY app/ ./app/
 COPY config/ ./config/
+COPY monitoring/ ./monitoring/
 COPY setup.py ./
 
 # Install the mlpipeline package
