@@ -42,8 +42,6 @@ htmlcov/
 *.swo
 *~
 
-artifacts/
-!artifacts/.gitkeep
 mlflow/mlruns/
 mlruns/
 mlartifacts/
@@ -54,13 +52,6 @@ mlartifacts/
 data/
 !data/.gitkeep
 !data/sample_data.csv
-
-*.h5
-*.pkl
-*.joblib
-*.model
-*.onnx
-*.pb
 
 .ipynb_checkpoints/
 *.ipynb_checkpoints
@@ -79,5 +70,11 @@ dmypy.json
 .pyre/
 .pytype/
 
-models/production/
-!models/.gitkeep
+# Large artifact data files
+artifacts/data_ingestion/*.csv
+artifacts/data_transformation/*.csv
+artifacts/feature_engineering/*.csv
+artifacts/data/raw/
+artifacts/data/processed/
+artifacts/data/features/
+

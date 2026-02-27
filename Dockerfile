@@ -30,6 +30,7 @@ COPY src/ ./src/
 COPY app/ ./app/
 COPY config/ ./config/
 COPY monitoring/ ./monitoring/
+COPY models/ ./models/
 COPY setup.py ./
 
 # Install the mlpipeline package

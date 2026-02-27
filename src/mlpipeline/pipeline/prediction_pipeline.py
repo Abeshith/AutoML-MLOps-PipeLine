@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 from pathlib import Path
 from autogluon.tabular import TabularPredictor
@@ -7,9 +8,19 @@ import sys
 
 logger = get_logger(__name__)
 
+# Project root is 4 levels up from this file:
+# src/mlpipeline/pipeline/prediction_pipeline.py  ->  project root
+_PROJECT_ROOT = Path(__file__).resolve().parents[3]
+_DEFAULT_MODEL_PATH = _PROJECT_ROOT / "models" / "production" / "model"
+
 
 class PredictionPipeline:
-    def __init__(self, model_path: str = "models/production/model"):
+    def __init__(self, model_path: str = None):
+        if model_path is None:
+            # Prefer explicit env var, fall back to path relative to this file
+            model_path = os.environ.get(
+                "MODEL_PATH", str(_DEFAULT_MODEL_PATH)
+            )
         self.model_path = Path(model_path)
         self.model = None
     
