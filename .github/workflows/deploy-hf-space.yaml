@@ -33,7 +33,14 @@ jobs:
           from huggingface_hub import HfApi
 
           api = HfApi(token=os.environ["HF_TOKEN"])
-          space_id = os.environ["HF_SPACE_NAME"]
+          space_name = os.environ["HF_SPACE_NAME"]
+
+          # Ensure repo_id is in "owner/space-name" format
+          if "/" not in space_name:
+              username = api.whoami()["name"]
+              space_id = f"{username}/{space_name}"
+          else:
+              space_id = space_name
 
           print(f"Uploading to HF Space: {space_id}")
           api.upload_folder(
