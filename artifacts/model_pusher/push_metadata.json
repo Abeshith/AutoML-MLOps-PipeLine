@@ -1,0 +1,6 @@
+{
+    "pushed_at": "2026-02-12T09:40:51.954055",
+    "source_path": "artifacts\\model_trainer\\model",
+    "destination_path": "models\\production\\model",
+    "status": "success"
+}

@@ -219,26 +219,4 @@ AutoML-MLOps-PipeLine/
 └── requirements.txt          # Python dependencies
 ```
 
-## 🤝 Contributing
-
-Contributions welcome! Please open an issue or submit a PR.
-
-## 📄 License
-
-MIT License - see [LICENSE](LICENSE) file
-
-## 🔗 Links
-
-- **GitHub**: https://github.com/Abeshith/AutoML-MLOps-PipeLine
-- **HuggingFace Space**: https://huggingface.co/spaces/Abeshith/AutoML_MLOps_PipeLine
-- **MLflow Tracking**: https://dagshub.com/abheshith7/AutoML-MLOps-PipeLine.mlflow
-
-## 👤 Author
-
-**Abeshith**
-- GitHub: [@Abeshith](https://github.com/Abeshith)
-- HuggingFace: [@Abeshith](https://huggingface.co/Abeshith)
-
----
-
 ⭐ Star this repo if you find it helpful!
