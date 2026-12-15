@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "AY": {
+      "command": "python",
+      "args": [
+        "-u",
+        ".gemini/agents/tools/dataflow_architect_mcp_server.py"
+      ],
+      "cwd": "../../.."
+    },
+    "cgc-lite": {
+      "command": "python",
+      "args": [
+        "-u",
+        ".gemini/agents/tools/cgc_lite_mcp_launcher.py"
+      ],
+      "cwd": "../../.."
+    }
+  }
+}

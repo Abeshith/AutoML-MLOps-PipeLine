@@ -1,0 +1,6 @@
+{
+  "name": "ay-devops",
+  "displayName": "AY DevOps Suite",
+  "version": "1.0.0",
+  "description": "AY DevOps MCP integrations (JIRA, GitHub Enterprise, commit gates) and ContexLynx Lite (cgc-lite) offline code graph."
+}
